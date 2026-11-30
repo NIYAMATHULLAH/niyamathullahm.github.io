@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIYAMATHULLAH M — Developer, Linux Validation &amp; Security Architect</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070B',
+            panel: '#0C1018',
+            panelLight: '#121826',
+            neonGreen: '#10B981',
+            neonCyan: '#22D3EE',
+            amberGold: '#F59E0B',
+            slateLine: '#1E293B'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated Holographic Ring around Portrait */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .holo-ring {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .holo-ring::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg, #10B981, #22D3EE, #F59E0B, #10B981);
+      animation: spinSlow 6s linear infinite;
+      z-index: -1;
+    }
+
+    /* Subtle Cyber Scanline on Hero Portrait */
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(350%); }
+    }
+    .scan-beam {
+      background: linear-gradient(180deg, transparent, rgba(16, 185, 129, 0.22), transparent);
+      animation: scanline 4.5s ease-in-out infinite;
+    }
+
+    /* Spotlight Hover Glow Cards */
+    .cyber-card {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cyber-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 45px -18px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Blinking Cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+
+    /* Gradient Text Shimmer */
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .text-shimmer {
+      background: linear-gradient(90deg, #10B981, #22D3EE, #F59E0B, #10B981);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s ease infinite;
+    }
+
+    .terminal-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-neonGreen selection:text-obsidian transition-colors duration-300">
+
+  <!-- Interactive Matrix / Cyber Constellation Background Canvas -->
+  <canvas id="cyberCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45 dark:opacity-60"></canvas>
+
+  <!-- Sticky Cyber-Luxury Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/80 dark:bg-obsidian/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#overview" class="flex items-center gap-3 group">
+        <div class="relative w-9 h-9 rounded-xl p-[1.5px] holo-ring shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-white dark:bg-obsidian flex items-center justify-center font-display font-bold text-xs text-slate-900 dark:text-neonGreen">NM</div>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white group-hover:text-neonGreen transition-colors">NIYAMATHULLAH M</span>
+          <span class="font-mono text-[10px] text-neonGreen flex items-center gap-1.5">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-neonGreen animate-pulse"></span>
+            ROOT@DEV // BENGALURU
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300">
+        <a href="#overview" class="hover:text-neonGreen transition-colors">01.Overview</a>
+        <a href="#projects" class="hover:text-neonGreen transition-colors">02.Projects</a>
+        <a href="#systems" class="hover:text-neonGreen transition-colors">03.Systems</a>
+        <a href="#experience" class="hover:text-neonGreen transition-colors">04.Experience</a>
+        <a href="#stack" class="hover:text-neonGreen transition-colors">05.Stack</a>
+        <a href="#connect" class="hover:text-neonGreen transition-colors">06.Connect</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="fxToggle" type="button" title="Toggle Background Matrix FX" class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-panel text-neonGreen hover:border-neonGreen transition-colors">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span id="fxLabel">FX: ON</span>
+        </button>
+        <button id="themeToggle" type="button" aria-label="Toggle Light or Dark Theme" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-neonCyan transition-colors flex items-center justify-center">
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <a href="#connect" class="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-neonGreen to-neonCyan text-obsidian font-bold text-xs px-4 py-2 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-neonGreen/20">
+          <span>Hire / Connect</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobileNavBtn" type="button" aria-label="Open Menu" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-panel flex items-center justify-center">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileNav" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-panel/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="#overview" class="mob-link block px-3 py-2 rounded-lg font-mono text-xs uppercase hover:bg-slate-100 dark:hover:bg-slate-800">01. Overview</a>
+      <a href="#projects" class="mob-link block px-3 py-2 rounded-lg font-mono text-xs uppercase hover:bg-slate-100 dark:hover:bg-slate-800">02. Featured Projects</a>
+      <a href="#systems" class="mob-link block px-3 py-2 rounded-lg font-mono text-xs uppercase hover:bg-slate-100 dark:hover:bg-slate-800">03. Systems &amp; Automation</a>
+      <a href="#experience" class="mob-link block px-3 py-2 rounded-lg font-mono text-xs uppercase hover:bg-slate-100 dark:hover:bg-slate-800">04. Experience</a>
+      <a href="#stack" class="mob-link block px-3 py-2 rounded-lg font-mono text-xs uppercase hover:bg-slate-100 dark:hover:bg-slate-800">05. Stack &amp; Credentials</a>
+      <a href="#connect" class="mob-link block px-3 py-2 rounded-lg font-mono text-xs uppercase text-neonGreen">06. Connect</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-24 pb-20">
+    <!-- HERO: HACKER-LUXURY COMMAND DECK -->
+    <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left 7 Cols: Bold Editorial Identity -->
+        <div class="lg:col-span-7 cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 backdrop-blur-xl border border-slate-200 dark:border-slateLine p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-28 -right-28 w-72 h-72 rounded-full bg-neonGreen/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-28 -left-28 w-72 h-72 rounded-full bg-neonCyan/10 blur-3xl pointer-events-none"></div>
+
+          <div class="relative">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonGreen/10 border border-neonGreen/30 text-neonGreen font-mono text-[11px] font-semibold mb-6">
+              <span class="w-2 h-2 rounded-full bg-neonGreen animate-ping"></span>
+              <span>SYSTEM ARCHITECT &bull; DEVELOPER &bull; LINUX &amp; CLOUD</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.04]">
+              NIYAMATHULLAH <span class="text-shimmer">M</span>
+            </h1>
+
+            <!-- Kinetic Typewriter Role Rotator -->
+            <div class="mt-4 flex items-center gap-2 font-mono text-sm sm:text-base text-neonCyan font-semibold min-h-[28px]">
+              <span class="text-amberGold">&gt;_</span>
+              <span id="typewriterRole">Senior Linux Validation &amp; Cloud Engineer</span>
+              <span class="cursor-blink inline-block w-2 h-5 bg-neonGreen"></span>
+            </div>
+
+            <p class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Where <strong class="text-slate-900 dark:text-white">bare-metal Linux precision</strong> meets <strong class="text-slate-900 dark:text-white">high-craft web engineering</strong> and <strong class="text-neonGreen">security automation</strong>. Across 5+ years at <strong class="text-slate-900 dark:text-white">LTM</strong> and <strong class="text-slate-900 dark:text-white">Wipro</strong>—plus custom digital builds for brands like <strong class="text-amberGold">Nawab Groups</strong> and <strong class="text-amberGold">Hotel Mohammedia</strong>—I architect resilient servers, automate enterprise workflows by 60%, and ship sleek, conversion-driven web experiences.
+            </p>
+          </div>
+
+          <div class="relative mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 bg-gradient-to-r from-neonGreen to-emerald-500 hover:opacity-95 text-obsidian font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-lg shadow-neonGreen/25">
+              <i data-lucide="code-2" class="w-4 h-4"></i>
+              <span>Explore My Builds</span>
+            </a>
+            <a href="#connect" class="inline-flex items-center gap-2 bg-slate-100 dark:bg-panelLight hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 transition-colors">
+              <i data-lucide="terminal" class="w-4 h-4 text-neonCyan"></i>
+              <span>Start a Project</span>
+            </a>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <a href="https://www.linkedin.com/in/niyamathullahm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-panelLight border border-slate-200 dark:border-slate-700 hover:border-neonGreen text-slate-700 dark:text-slate-300 hover:text-neonGreen flex items-center justify-center transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+              <a href="https://www.instagram.com/niyam_case/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @niyam_case" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-panelLight border border-slate-200 dark:border-slate-700 hover:border-amberGold text-slate-700 dark:text-slate-300 hover:text-amberGold flex items-center justify-center transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <a href="https://wa.me/919487165573" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-panelLight border border-slate-200 dark:border-slate-700 hover:border-neonCyan text-slate-700 dark:text-slate-300 hover:text-neonCyan flex items-center justify-center transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Cyber-Luxury Portrait HUD Card -->
+        <div class="lg:col-span-5 cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 backdrop-blur-xl border border-slate-200 dark:border-slateLine p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400 mb-4">
+            <span class="flex items-center gap-1.5 text-neonGreen"><span class="w-1.5 h-1.5 rounded-full bg-neonGreen"></span>ID: NIYAM_07</span>
+            <span>LOC: BENGALURU // IN</span>
+          </div>
+
+          <!-- Centerpiece Holographic Portrait Frame -->
+          <div class="flex flex-col items-center text-center my-2">
+            <div class="relative">
+              <div class="p-[3px] rounded-3xl holo-ring shadow-2xl shadow-neonGreen/20">
+                <div id="avatarFrame" class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-[21px] bg-[#070B12] overflow-hidden flex items-center justify-center">
+                  <img id="avatarImg" src="" alt="NIYAMATHULLAH M" class="hidden w-full h-full object-cover" />
+                  <div id="avatarMonogram" class="relative z-10 text-center px-4">
+                    <span class="block font-display text-5xl font-bold text-shimmer tracking-tight">NM</span>
+                    <span class="block font-mono text-[10px] uppercase tracking-[0.25em] text-slate-400 mt-1.5">Portrait Ready</span>
+                  </div>
+                  <div class="scan-beam absolute inset-x-0 h-12 pointer-events-none"></div>
+                </div>
+              </div>
+              <span class="absolute -bottom-2 -right-2 z-20 px-2.5 py-0.5 rounded-full bg-obsidian border border-neonGreen text-neonGreen font-mono text-[10px] font-bold shadow-lg">VERIFIED</span>
+            </div>
+
+            <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-5">Senior Performance &amp; Web Engineer</h2>
+            <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5">MTech, BITS Pilani &bull; LTM &bull; Ex-Wipro</p>
+
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <label for="photoInput" class="cursor-pointer inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-xl bg-neonGreen/15 text-neonGreen border border-neonGreen/40 hover:bg-neonGreen hover:text-obsidian transition-colors">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span>Upload Your Photo</span>
+              </label>
+              <input id="photoInput" type="file" accept="image/*" class="hidden" />
+              <button id="resetPhotoBtn" type="button" class="hidden text-xs font-mono text-slate-400 hover:text-amberGold px-2 py-1 transition-colors">Reset</button>
+            </div>
+          </div>
+
+          <!-- HUD Telemetry Footer -->
+          <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800/80 grid grid-cols-3 gap-2 text-center font-mono">
+            <div class="rounded-xl bg-slate-100 dark:bg-[#070B12] py-2 px-1 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-bold text-neonGreen">5+ YRS</p>
+              <p class="text-[9px] text-slate-500 uppercase">Experience</p>
+            </div>
+            <div class="rounded-xl bg-slate-100 dark:bg-[#070B12] py-2 px-1 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-bold text-amberGold">-60%</p>
+              <p class="text-[9px] text-slate-500 uppercase">Manual Ops</p>
+            </div>
+            <div class="rounded-xl bg-slate-100 dark:bg-[#070B12] py-2 px-1 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-bold text-neonCyan">MTECH</p>
+              <p class="text-[9px] text-slate-500 uppercase">BITS Pilani</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE DEVELOPER CODE + LIVE HACKER TERMINAL SPLIT DECK -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+        <!-- Left 6 Cols: Syntax-Highlighted Code Editor (niyam.config.js) -->
+        <div class="lg:col-span-6 rounded-3xl bg-[#080C14] border border-slate-800 overflow-hidden shadow-2xl flex flex-col">
+          <div class="px-4 py-3 bg-[#0F1522] border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-xs text-slate-300">niyam.config.js</span>
+            </div>
+            <button id="runCodeBtn" type="button" class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold bg-neonGreen/15 hover:bg-neonGreen text-neonGreen hover:text-obsidian border border-neonGreen/40 px-3 py-1 rounded-lg transition-colors">
+              <i data-lucide="play" class="w-3 h-3"></i>
+              <span>Run Script</span>
+            </button>
+          </div>
+          <pre class="p-5 font-mono text-xs leading-relaxed text-slate-300 overflow-x-auto flex-1"><code><span class="text-purple-400">const</span> <span class="text-neonCyan">developer</span> = {
+  <span class="text-slate-400">name:</span> <span class="text-amberGold">"NIYAMATHULLAH M"</span>,
+  <span class="text-slate-400">roles:</span> [<span class="text-emerald-400">"Full-Stack Web Developer"</span>, <span class="text-emerald-400">"Linux &amp; Cloud Engineer"</span>],
+  <span class="text-slate-400">codeStack:</span> [<span class="text-emerald-400">"HTML5/Tailwind"</span>, <span class="text-emerald-400">"JavaScript"</span>, <span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"Bash"</span>, <span class="text-emerald-400">"REST APIs"</span>],
+  <span class="text-slate-400">clientBuilds:</span> [<span class="text-amberGold">"Nawab Groups"</span>, <span class="text-amberGold">"Hotel Mohammedia"</span>],
+  <span class="text-slate-400">enterpriseImpact:</span> <span class="text-emerald-400">"60% faster security reporting via Power Automate"</span>,
+  <span class="text-slate-400">status:</span> <span class="text-neonCyan">"READY_TO_SHIP"</span>
+};</code></pre>
+        </div>
+
+        <!-- Right 6 Cols: Interactive Root Hacker Terminal -->
+        <div class="lg:col-span-6 rounded-3xl bg-[#080C14] border border-slate-800 overflow-hidden shadow-2xl flex flex-col">
+          <div class="px-4 py-3 bg-[#0F1522] border-b border-slate-800 flex items-center justify-between">
+            <span class="font-mono text-xs text-neonGreen flex items-center gap-2">
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+              <span>root@niyam-dev:~#</span>
+            </span>
+            <span class="font-mono text-[10px] text-slate-400">INTERACTIVE SHELL</span>
+          </div>
+
+          <div id="terminalOutput" class="terminal-scroll p-4 font-mono text-xs text-slate-300 space-y-2 h-44 overflow-y-auto">
+            <p class="text-neonCyan">[BOOT] Kernel &amp; Dev Portfolio v2.0 initialized...</p>
+            <p><span class="text-neonGreen">root@niyam-dev:~#</span> whoami</p>
+            <p class="text-slate-300 pl-2">NIYAMATHULLAH M — Developer, Senior Linux Validation &amp; Security Automation Engineer (LTM | Ex-Wipro)</p>
+          </div>
+
+          <div class="px-3 py-2 border-t border-slate-800/90 bg-[#0B101B] flex flex-wrap gap-1.5">
+            <button type="button" data-cmd="whoami" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-neonGreen hover:text-obsidian text-slate-300 transition-colors">whoami</button>
+            <button type="button" data-cmd="projects" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-neonGreen hover:text-obsidian text-amberGold transition-colors">projects</button>
+            <button type="button" data-cmd="code" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-neonGreen hover:text-obsidian text-neonCyan transition-colors">code</button>
+            <button type="button" data-cmd="stack" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-neonGreen hover:text-obsidian text-slate-300 transition-colors">stack</button>
+            <button type="button" data-cmd="impact" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-neonGreen hover:text-obsidian text-slate-300 transition-colors">impact</button>
+            <button type="button" data-cmd="certs" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-neonGreen hover:text-obsidian text-slate-300 transition-colors">certs</button>
+            <button type="button" data-cmd="contact" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-neonGreen hover:text-obsidian text-slate-300 transition-colors">contact</button>
+            <button type="button" data-cmd="clear" class="term-chip font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/60 hover:bg-rose-500 hover:text-white text-slate-400 transition-colors">clear</button>
+          </div>
+
+          <form id="terminalForm" class="px-4 py-2.5 bg-[#06090F] border-t border-slate-800 flex items-center gap-2">
+            <span class="font-mono text-xs text-neonGreen shrink-0">#</span>
+            <input id="terminalInput" type="text" placeholder="Type projects, code, stack, impact, contact, help..." autocomplete="off" class="w-full bg-transparent font-mono text-xs text-white placeholder:text-slate-500 focus:outline-none" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED DEVELOPER & CLIENT PROJECTS (Nawab Groups, Hotel Mohammedia, Enterprise Automation) -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amberGold font-semibold">02 // Shipped Builds</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+            Featured Developer &amp; Client Projects
+          </h2>
+        </div>
+        <div class="inline-flex flex-wrap gap-2 bg-white dark:bg-panel border border-slate-200 dark:border-slateLine p-1.5 rounded-2xl self-start">
+          <button type="button" data-proj="all" class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-neonGreen text-obsidian transition-colors">All Builds</button>
+          <button type="button" data-proj="web" class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Client Web</button>
+          <button type="button" data-proj="automation" class="proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Security &amp; Infra</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- FEATURED ENGINEERING SYSTEMS & INTERACTIVE WORKFLOW -->
+    <section id="systems" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-neonCyan font-semibold">03 // Architecture</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+            Security Automation &amp; Bare-Metal Systems
+          </h2>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+          Inspect each stage of the automated enterprise risk-scoring pipeline built during security operations.
+        </p>
+      </div>
+
+      <!-- Interactive 5-Node Pipeline -->
+      <div class="cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 backdrop-blur-xl border border-slate-200 dark:border-slateLine p-6 sm:p-8 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-neonGreen/15 text-neonGreen font-semibold">Live Blueprint</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-2">Automated Security Risk-Scoring &amp; Weekly Reporting Pipeline</h3>
+          </div>
+          <span class="font-mono text-xs text-amberGold bg-amberGold/10 border border-amberGold/30 px-3 py-1.5 rounded-full">60% Manual Effort Saved</span>
+        </div>
+
+        <div id="pipelineNodes" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+        <div id="pipelineDetail" class="mt-5 rounded-2xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-5"></div>
+      </div>
+
+      <!-- 2 Engineering Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 border border-slate-200 dark:border-slateLine p-7">
+          <div class="w-11 h-11 rounded-2xl bg-amberGold/15 text-amberGold flex items-center justify-center mb-5">
+            <i data-lucide="server" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Enterprise Linux, Bare-Metal &amp; Performance</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+            Deep hands-on validation across Enterprise Linux servers, hardware systems &amp; architecture, Hyper-V virtualization, bare-metal diagnostics, and high-throughput performance tuning at LTM and Wipro.
+          </p>
+        </div>
+
+        <div class="cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 border border-slate-200 dark:border-slateLine p-7">
+          <div class="w-11 h-11 rounded-2xl bg-neonCyan/15 text-neonCyan flex items-center justify-center mb-5">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Enterprise Cybersecurity &amp; GRC Governance</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+            Governed multi-domain Policy Exception Requests (PER/RITM) under ServiceNow GRC SLAs across DLP, AV, Proxy, CyberArk, Active Directory, O365, SIEM, SOAR, EDR, incident response, and risk management.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERABLE CAREER TIMELINE -->
+    <section id="experience" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-neonGreen font-semibold">04 // Career Log</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+            Experience Timeline
+          </h2>
+        </div>
+
+        <div class="inline-flex flex-wrap gap-2 bg-white dark:bg-panel border border-slate-200 dark:border-slateLine p-1.5 rounded-2xl self-start">
+          <button type="button" data-exp="all" class="exp-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-neonGreen text-obsidian transition-colors">All (7)</button>
+          <button type="button" data-exp="validation" class="exp-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Performance &amp; Validation</button>
+          <button type="button" data-exp="security" class="exp-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Cybersecurity &amp; GRC</button>
+          <button type="button" data-exp="linux" class="exp-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Linux &amp; Systems</button>
+        </div>
+      </div>
+
+      <div id="experienceList" class="space-y-4"></div>
+    </section>
+
+    <!-- TECHNICAL STACK, EDUCATION & CERTIFICATIONS -->
+    <section id="stack" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 reveal">
+      <div class="mb-8">
+        <p class="font-mono text-xs uppercase tracking-[0.22em] text-amberGold font-semibold">05 // Arsenal</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+          Coding Stack, Systems &amp; Credentials
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 border border-slate-200 dark:border-slateLine p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Capability Matrix</h3>
+              <div class="inline-flex flex-wrap bg-slate-100 dark:bg-[#070B12] p-1 rounded-xl border border-slate-200 dark:border-slate-800 gap-1">
+                <button type="button" data-skill="dev" class="skill-tab-btn px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-neonGreen text-obsidian transition-colors">Coding &amp; Web</button>
+                <button type="button" data-skill="infra" class="skill-tab-btn px-3 py-1.5 rounded-lg font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Linux &amp; Cloud</button>
+                <button type="button" data-skill="sec" class="skill-tab-btn px-3 py-1.5 rounded-lg font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Security &amp; GRC</button>
+                <button type="button" data-skill="auto" class="skill-tab-btn px-3 py-1.5 rounded-lg font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors">Automation &amp; APIs</button>
+              </div>
+            </div>
+            <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Languages</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-3">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">English</p>
+                <p class="text-[11px] text-neonGreen mt-0.5">Professional</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-3">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Urdu</p>
+                <p class="text-[11px] text-neonGreen mt-0.5">Native / Bilingual</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-3">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Hindi</p>
+                <p class="text-[11px] text-amberGold mt-0.5">Limited Working</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-3">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Tamil</p>
+                <p class="text-[11px] text-amberGold mt-0.5">Limited Working</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 border border-slate-200 dark:border-slateLine p-7">
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-5 flex items-center gap-2">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-amberGold"></i>
+              <span>Education</span>
+            </h3>
+            <div class="space-y-4">
+              <div class="border-l-2 border-neonGreen pl-4">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">BITS Pilani</p>
+                <p class="text-xs font-semibold text-neonGreen">MTech, Software Systems</p>
+                <p class="font-mono text-[11px] text-slate-500 mt-0.5">Jun 2022 – Dec 2025</p>
+              </div>
+              <div class="border-l-2 border-slate-300 dark:border-slate-700 pl-4">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Thiruvalluvar University, Vellore</p>
+                <p class="text-xs font-medium text-slate-700 dark:text-slate-300">BCA, Computer Science</p>
+                <p class="font-mono text-[11px] text-slate-500 mt-0.5">Jun 2017 – Nov 2020</p>
+              </div>
+              <div class="border-l-2 border-slate-300 dark:border-slate-700 pl-4">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">Tamil Nadu State Board (TNSB)</p>
+                <p class="text-xs font-medium text-slate-700 dark:text-slate-300">High School, Computer Science</p>
+                <p class="font-mono text-[11px] text-slate-500 mt-0.5">Jun 2010 – Apr 2017</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 border border-slate-200 dark:border-slateLine p-7">
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-neonCyan"></i>
+              <span>Certifications</span>
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0"></i><span>Google Cloud Migration</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0"></i><span>Power Platform Copilot - L1</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0"></i><span>AI for Business Leaders</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0"></i><span>Technical Recruiter</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0"></i><span>The Business Writing</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECT CONNECT HUB -->
+    <section id="connect" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 reveal">
+      <div class="rounded-3xl bg-white/90 dark:bg-panel/90 backdrop-blur-xl border border-slate-200 dark:border-slateLine p-7 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.22em] text-neonGreen font-semibold">06 // Direct Uplink</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">
+                Let's Build Something <span class="text-shimmer">Unforgettable.</span>
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                Looking for a sleek brand website, enterprise Linux/cloud expertise, or security automation? Reach out directly on WhatsApp, phone, or email.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-2xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-neonGreen/15 text-neonGreen flex items-center justify-center shrink-0">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-mono text-[10px] uppercase text-slate-500">Phone / WhatsApp</p>
+                    <a href="tel:+919487165573" class="text-sm font-bold text-slate-900 dark:text-white hover:text-neonGreen transition-colors">+91 94871 65573</a>
+                  </div>
+                </div>
+                <button id="copyPhoneBtn" type="button" class="text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-neonGreen text-slate-600 dark:text-slate-300 transition-colors">Copy</button>
+              </div>
+
+              <div class="rounded-2xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-amberGold/15 text-amberGold flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-mono text-[10px] uppercase text-slate-500">Email</p>
+                    <a href="mailto:niyamathullahm7@gmail.com" class="text-sm font-bold text-slate-900 dark:text-white hover:text-amberGold transition-colors truncate block">niyamathullahm7@gmail.com</a>
+                  </div>
+                </div>
+                <button id="copyEmailBtn" type="button" class="text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-amberGold text-slate-600 dark:text-slate-300 transition-colors shrink-0">Copy</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <a href="https://www.linkedin.com/in/niyamathullahm" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 hover:border-neonGreen p-4 flex items-center gap-3 transition-colors">
+                  <i data-lucide="linkedin" class="w-5 h-5 text-neonGreen shrink-0"></i>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900 dark:text-white">LinkedIn</p>
+                    <p class="font-mono text-[10px] text-slate-500 truncate">/in/niyamathullahm</p>
+                  </div>
+                </a>
+                <a href="https://www.instagram.com/niyam_case/" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 hover:border-amberGold p-4 flex items-center gap-3 transition-colors">
+                  <i data-lucide="instagram" class="w-5 h-5 text-amberGold shrink-0"></i>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900 dark:text-white">Instagram</p>
+                    <p class="font-mono text-[10px] text-slate-500 truncate">@niyam_case</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Transmit a Direct Message</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Generates a ready-to-send WhatsApp or Email message to NIYAMATHULLAH M.</p>
+
+            <form id="contactForm" class="mt-5 space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400 mb-1.5">Your Name *</label>
+                  <input id="senderName" type="text" required placeholder="e.g., NIYAMATHULLAH M" class="w-full rounded-xl bg-white dark:bg-panel border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm focus:outline-none focus:border-neonGreen" />
+                </div>
+                <div>
+                  <label for="senderTopic" class="block font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400 mb-1.5">Topic</label>
+                  <select id="senderTopic" class="w-full rounded-xl bg-white dark:bg-panel border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm focus:outline-none focus:border-neonGreen">
+                    <option value="Custom Website / Web App Build">Custom Website / Web App Build</option>
+                    <option value="Linux / Cloud / Performance Engineering">Linux / Cloud / Performance Engineering</option>
+                    <option value="Security Automation &amp; GRC">Security Automation &amp; GRC</option>
+                    <option value="General Collaboration">General Collaboration</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="senderMsg" class="block font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400 mb-1.5">Message *</label>
+                <textarea id="senderMsg" rows="3" required placeholder="Tell me about your project, timeline, or opportunity..." class="w-full rounded-xl bg-white dark:bg-panel border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm focus:outline-none focus:border-neonGreen"></textarea>
+              </div>
+              <div id="contactError" class="hidden text-xs text-rose-500 font-medium"></div>
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-neonGreen to-neonCyan text-obsidian font-bold text-sm px-5 py-3 rounded-xl hover:opacity-95 transition-opacity">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Prepare Direct Message</span>
+              </button>
+            </form>
+
+            <div id="contactReady" class="hidden mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <p class="text-xs font-mono font-semibold text-neonGreen">&gt; Payload ready — launch channel:</p>
+              <div class="flex flex-wrap gap-3">
+                <a id="waDirectBtn" href="https://wa.me/919487165573" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1fb858] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Send via WhatsApp</span>
+                </a>
+                <a id="mailDirectBtn" href="mailto:niyamathullahm7@gmail.com" class="inline-flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-obsidian font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span>Send via Email</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800/80 py-8 bg-white/75 dark:bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p class="font-mono">&copy; 2026 <strong class="text-slate-900 dark:text-white">NIYAMATHULLAH M</strong> &bull; Developer &amp; Systems Architect &bull; Bengaluru</p>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="https://www.linkedin.com/in/niyamathullahm" target="_blank" rel="noopener noreferrer" class="hover:text-neonGreen transition-colors">LinkedIn</a>
+        <a href="https://www.instagram.com/niyam_case/" target="_blank" rel="noopener noreferrer" class="hover:text-amberGold transition-colors">@niyam_case</a>
+        <a href="mailto:niyamathullahm7@gmail.com" class="hover:text-neonCyan transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-obsidian text-white border border-neonGreen/60 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-mono">
+    <i data-lucide="check" class="w-4 h-4 text-neonGreen"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    const PROJECTS_DATA = [
+      {
+        id: 'mohammedia',
+        category: 'web',
+        badge: 'CLIENT WEB BUILD',
+        accent: 'amberGold',
+        icon: 'utensils',
+        title: 'Hotel Mohammedia Catering',
+        subtitle: 'Brand-Matched Luxury Single-Page Experience',
+        desc: 'Designed and coded a classy editorial single-page catering showcase matched to the brand logo, featuring interactive Chicken & Mutton firewood biriyani package switchers, Mutanjan/Bread Halwa toggle, gallery lightbox, and instant WhatsApp booking engine.',
+        tags: ['HTML5 / Tailwind', 'JavaScript', 'UI/UX', 'WhatsApp Engine']
+      },
+      {
+        id: 'nawab',
+        category: 'web',
+        badge: 'CLIENT WEB BUILD',
+        accent: 'neonCyan',
+        icon: 'building-2',
+        title: 'Nawab Groups',
+        subtitle: 'Custom Brand Web Presence & Digital Identity',
+        desc: 'Engineered a tailored modern web experience for Nawab Groups—combining refined brand presentation, responsive mobile-first architecture, fast static performance, and seamless client enquiry routing.',
+        tags: ['Web Development', 'Responsive UI', 'Brand System', 'SEO']
+      },
+      {
+        id: 'sec-auto',
+        category: 'automation',
+        badge: 'ENTERPRISE SYSTEM',
+        accent: 'neonGreen',
+        icon: 'shield-alert',
+        title: 'Automated Risk-Scoring Pipeline',
+        subtitle: '60% Reduction in Manual Security Reporting',
+        desc: 'Architected an end-to-end internal enterprise workflow integrating Microsoft Forms, Excel, Power Automate, VirusTotal API, and Power BI for automated threat scoring and weekly GRC compliance reporting.',
+        tags: ['Power Automate', 'VirusTotal API', 'Power BI', 'ServiceNow GRC']
+      }
+    ];
+
+    const PIPELINE_STEPS = [
+      { id: 'forms', step: '01', name: 'Microsoft Forms', role: 'Structured Intake', icon: 'clipboard-list', desc: 'Captures standardized Policy Exception Requests (PER/RITM) and data transfer permission inputs across enterprise domains.' },
+      { id: 'excel', step: '02', name: 'Excel Ledger', role: 'Centralized Tracking', icon: 'table', desc: 'Consolidates intake records and SLA metadata into an auditable datastore ready for automated triggers.' },
+      { id: 'automate', step: '03', name: 'Power Automate', role: 'Workflow Engine', icon: 'workflow', desc: 'Orchestrates ticket routing, automated weekly security reporting (cutting manual effort by 60%), and API enrichment.' },
+      { id: 'vt', step: '04', name: 'VirusTotal API', role: 'Threat Enrichment', icon: 'radar', desc: 'Enriches submitted artifacts via REST API to evaluate threat posture prior to policy exception approval.' },
+      { id: 'powerbi', step: '05', name: 'Power BI', role: 'Risk Scoring', icon: 'bar-chart-3', desc: 'Visualizes automated risk scores, domain compliance trends, and ServiceNow GRC SLA adherence for leadership.' }
+    ];
+
+    const EXPERIENCE_DATA = [
+      { company: 'LTM', role: 'Senior Performance Engineer', period: 'Aug 2026 – Present (4 mos)', location: 'Bengaluru, Karnataka, India', domain: 'validation', current: true, tags: ['Enterprise Linux', 'Performance Tuning', 'Cloud Platforms', 'Server Architecture'], bullets: ['Driving enterprise Linux validation, bare-metal & hardware diagnostics, and infrastructure performance optimization.'] },
+      { company: 'Wipro', role: 'Senior Validation Engineer', period: 'Feb 2026 – Jul 2026 (6 mos)', location: 'Bangalore Urban, Karnataka, India', domain: 'validation', current: false, tags: ['System Validation', 'Hardware Diagnostics', 'Linux'], bullets: ['Led end-to-end server and platform validation cycles ensuring production readiness and system reliability.'] },
+      { company: 'Wipro', role: 'Senior Cyber Security Engineer', period: 'Nov 2025 – Apr 2026 (6 mos)', location: 'Bengaluru, Karnataka, India', domain: 'security', current: false, tags: ['Power Automate', 'ServiceNow GRC', 'DLP / SIEM / SOAR / EDR', 'VirusTotal', 'Power BI'], bullets: ['Managed Policy Exception Requests (PER/RITM) across multiple domains ensuring strict compliance.', 'Handled DLP, AV, Proxy, CyberArk, AD, O365, SIEM, SOAR, EDR requests and data transfer permissions.', 'Automated weekly security reporting with Power Automate, reducing manual effort by 60%.', 'Built an internal risk-scoring workflow integrating Forms, Excel, Power Automate, VirusTotal, and Power BI.', 'Utilized ServiceNow following GRC frameworks for ticket management and SLA compliance.'] },
+      { company: 'Wipro', role: 'Information Security Consultant', period: 'Jan 2025 – Dec 2025 (1 yr)', location: 'Chennai, Tamil Nadu, India', domain: 'security', current: false, tags: ['InfoSec Consulting', 'Compliance', 'Risk Assessment'], bullets: ['Advised cross-functional teams on enterprise security controls, policy alignment, and operational resilience.'] },
+      { company: 'Wipro', role: 'Cyber Security Analyst', period: 'Feb 2025 – Apr 2025 (3 mos)', location: 'Chennai, Tamil Nadu, India', domain: 'security', current: false, tags: ['Monitoring', 'Incident Response', 'Policy Development', 'Risk Management'], bullets: ['Oversaw network monitoring to promptly identify and address security threats.', 'Executed incident response, policy enforcement, and risk assessments safeguarding CIA.'] },
+      { company: 'Wipro', role: 'Linux System Engineer', period: 'Feb 2022 – Feb 2025 (3 yrs 1 mo)', location: 'Bangalore Urban, Karnataka, India', domain: 'linux', current: false, tags: ['Enterprise Linux', 'Hyper-V', 'Server Administration', 'Automation'], bullets: ['Engineered, maintained, and optimized Enterprise Linux infrastructure and server environments over a 3+ year tenure.'] },
+      { company: 'Wipro', role: 'Scholar Trainee', period: 'Dec 2021 – Jul 2022 (8 mos)', location: 'Bangalore Urban, Karnataka, India', domain: 'linux', current: false, tags: ['Linux Foundations', 'IT Operations', 'BITS Pilani WILP'], bullets: ['Completed foundational enterprise systems engineering training alongside pursuing MTech in Software Systems at BITS Pilani.'] }
+    ];
+
+    const SKILLS_DATA = {
+      dev: [
+        { name: 'Full-Stack Web Design & Code', detail: 'HTML5, Modern CSS, Tailwind CSS, Responsive UI' },
+        { name: 'JavaScript & Interactive UX', detail: 'Dynamic front-end apps, animations, DOM craft' },
+        { name: 'APIs & Integrations', detail: 'REST APIs, WhatsApp flows, VirusTotal API' },
+        { name: 'Python & Shell Scripting', detail: 'Linux automation, diagnostics & data workflows' },
+        { name: 'Client Digital Builds', detail: 'Nawab Groups & Hotel Mohammedia web projects' },
+        { name: 'Performance & Local SEO', detail: 'Fast static hosting, SSL, social metadata' }
+      ],
+      infra: [
+        { name: 'Enterprise Linux', detail: 'System engineering, validation & kernel tuning' },
+        { name: 'Hardware & Server Architecture', detail: 'Bare-metal systems & diagnostics' },
+        { name: 'Hyper-V Virtualization', detail: 'Enterprise virtualized infrastructure' },
+        { name: 'Cloud Platforms & GCP', detail: 'Google Cloud Migration certified' },
+        { name: 'Performance Engineering', detail: 'Benchmarking & bottleneck diagnostics' },
+        { name: 'Infrastructure Automation', detail: 'Repeatable provisioning & workflows' }
+      ],
+      sec: [
+        { name: 'Security Automation', detail: 'End-to-end automated risk workflows' },
+        { name: 'SIEM, SOAR & EDR', detail: 'Threat monitoring & incident response' },
+        { name: 'DLP, AV, Proxy & CyberArk', detail: 'Access, endpoint & data protection' },
+        { name: 'ServiceNow (GRC)', detail: 'PER/RITM governance & SLA tracking' },
+        { name: 'Active Directory & O365', detail: 'Identity & permission management' },
+        { name: 'Risk & Policy Compliance', detail: 'Security posture & audit readiness' }
+      ],
+      auto: [
+        { name: 'Power Automate', detail: '60% reduction in manual reporting' },
+        { name: 'Power BI & Excel', detail: 'Executive risk scoring & dashboards' },
+        { name: 'Power Platform Copilot', detail: 'L1 certified workflow automation' },
+        { name: 'Microsoft Forms Intake', detail: 'Structured security request pipelines' },
+        { name: 'AI for Business Leaders', detail: 'Practical AI adoption in IT ops' },
+        { name: 'GRC SLA Automation', detail: 'Automated ticket & compliance reporting' }
+      ]
+    };
+
+    const state = {
+      projFilter: 'all',
+      activePipeline: 'automate',
+      expFilter: 'all',
+      skillTab: 'dev',
+      fxEnabled: true
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copied`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied`);
+      } catch (e) {
+        showToast('Copy manually: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const items = state.projFilter === 'all'
+        ? PROJECTS_DATA
+        : PROJECTS_DATA.filter((p) => p.category === state.projFilter);
+
+      grid.innerHTML = items.map((p) => `
+        <article class="cyber-card rounded-3xl bg-white/90 dark:bg-panel/90 backdrop-blur-xl border border-slate-200 dark:border-slateLine p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-2xl bg-${p.accent}/15 text-${p.accent} flex items-center justify-center">
+                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-${p.accent}/10 text-${p.accent} border border-${p.accent}/30">${p.badge}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">${p.title}</h3>
+            <p class="font-mono text-xs text-${p.accent} mt-1">${p.subtitle}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+            ${p.tags.map((t) => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#070B12] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderPipeline() {
+      const nodesEl = document.getElementById('pipelineNodes');
+      const detailEl = document.getElementById('pipelineDetail');
+
+      nodesEl.innerHTML = PIPELINE_STEPS.map((s) => {
+        const active = s.id === state.activePipeline;
+        return `
+          <button type="button" data-pipe="${s.id}" class="pipe-btn text-left rounded-2xl p-4 border transition-all ${
+            active
+              ? 'bg-neonGreen/10 border-neonGreen ring-1 ring-neonGreen/40'
+              : 'bg-slate-50 dark:bg-[#070B12] border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600'
+          }">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[10px] font-bold ${active ? 'text-neonGreen' : 'text-slate-400'}">${s.step}</span>
+              <i data-lucide="${s.icon}" class="w-4 h-4 ${active ? 'text-neonGreen' : 'text-slate-400'}"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${s.name}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${s.role}</p>
+          </button>
+        `;
+      }).join('');
+
+      const selected = PIPELINE_STEPS.find((s) => s.id === state.activePipeline) || PIPELINE_STEPS[0];
+      detailEl.innerHTML = `
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-neonGreen/15 text-neonGreen flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="${selected.icon}" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-neonGreen font-semibold">Stage ${selected.step} // ${selected.role}</p>
+            <h4 class="font-display text-base font-bold text-slate-900 dark:text-white mt-0.5">${selected.name}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${selected.desc}</p>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+      nodesEl.querySelectorAll('.pipe-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activePipeline = btn.dataset.pipe;
+          renderPipeline();
+        });
+      });
+    }
+
+    function renderExperience() {
+      const container = document.getElementById('experienceList');
+      const items = state.expFilter === 'all'
+        ? EXPERIENCE_DATA
+        : EXPERIENCE_DATA.filter((e) => e.domain === state.expFilter);
+
+      container.innerHTML = items.map((item) => `
+        <article class="cyber-card rounded-2xl bg-white/90 dark:bg-panel/90 border ${item.current ? 'border-neonGreen/50' : 'border-slate-200 dark:border-slateLine'} p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">${item.role}</h3>
+                ${item.current ? '<span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded-full bg-neonGreen/15 text-neonGreen font-semibold">Current</span>' : ''}
+              </div>
+              <p class="text-sm font-semibold text-amberGold mt-0.5">${item.company} <span class="text-slate-400 font-normal">&bull; ${item.location}</span></p>
+            </div>
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#070B12] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 self-start sm:self-center shrink-0">${item.period}</span>
+          </div>
+          <ul class="mt-4 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            ${item.bullets.map((b) => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-neonGreen shrink-0"></span><span>${b}</span></li>`).join('')}
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            ${item.tags.map((t) => `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skillsGrid');
+      const items = SKILLS_DATA[state.skillTab] || [];
+      grid.innerHTML = items.map((s) => `
+        <div class="rounded-2xl bg-slate-50 dark:bg-[#070B12] border border-slate-200 dark:border-slate-800 p-4 hover:border-neonGreen/50 transition-colors">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">${s.name}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${s.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function runTerminalCommand(rawCmd) {
+      const out = document.getElementById('terminalOutput');
+      const cmd = rawCmd.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') {
+        out.innerHTML = '<p class="text-neonCyan">[CLEAN] Shell cleared. Try: projects, code, stack, impact, certs, contact</p>';
+        return;
+      }
+
+      const responses = {
+        whoami: 'NIYAMATHULLAH M | Full-Stack Web Developer & Senior Linux Validation / Cloud Engineer @ LTM (MTech, BITS Pilani).',
+        projects: '1) Hotel Mohammedia Catering (Brand-Matched Interactive Web App) | 2) Nawab Groups (Custom Client Web Build) | 3) Automated Risk-Scoring Security Pipeline (-60% effort).',
+        code: 'HTML5, Tailwind CSS, JavaScript, Python, Bash/Shell, REST APIs, Power Automate, Power BI, Git & Static Cloud Deployment.',
+        stack: 'Enterprise Linux | Bare-Metal Diagnostics | Hyper-V | Cloud/GCP | ServiceNow GRC | SIEM/SOAR/EDR/DLP/CyberArk | Full-Stack Web.',
+        impact: '60% manual reporting reduction via Power Automate + VirusTotal API + Power BI risk scoring; live client web builds for Nawab Groups & Hotel Mohammedia.',
+        certs: 'Google Cloud Migration | Power Platform Copilot - L1 | AI for Business Leaders | Technical Recruiter | The Business Writing.',
+        contact: 'Phone/WA: +91 94871 65573 | Email: niyamathullahm7@gmail.com | LinkedIn: /in/niyamathullahm | IG: @niyam_case',
+        help: 'Commands: whoami, projects, code, stack, impact, certs, contact, clear'
+      };
+
+      const reply = responses[cmd] || `bash: ${cmd}: command not found. Type "help" for available commands.`;
+      const cmdLine = document.createElement('p');
+      cmdLine.innerHTML = `<span class="text-neonGreen">root@niyam-dev:~#</span> ${cmd.replace(/</g, '&lt;')}`;
+      const resLine = document.createElement('p');
+      resLine.className = 'text-slate-300 pl-2';
+      resLine.textContent = reply;
+      out.appendChild(cmdLine);
+      out.appendChild(resLine);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    // Interactive Cyber Particle / Matrix Background
+    let animFrameId = null;
+    function initCyberCanvas() {
+      const canvas = document.getElementById('cyberCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const particles = Array.from({ length: 48 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.8,
+        color: Math.random() > 0.35 ? '16, 185, 129' : '34, 211, 238'
+      }));
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        if (!state.fxEnabled) return;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, 0.65)`;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - dist / 130) * 0.16})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        animFrameId = requestAnimationFrame(draw);
+      }
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      draw();
+      return draw;
+    }
+
+    // Kinetic Role Typewriter
+    function startTypewriter() {
+      const roles = [
+        'Senior Linux Validation & Cloud Engineer',
+        'Full-Stack Web Developer & UI Architect',
+        'Security Automation & GRC Engineer',
+        'Bare-Metal & Performance Tuning Specialist'
+      ];
+      const el = document.getElementById('typewriterRole');
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let deleting = true;
+
+      setInterval(() => {
+        const current = roles[roleIdx];
+        if (!deleting) {
+          charIdx++;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            deleting = true;
+          }
+        } else {
+          charIdx--;
+          el.textContent = current.slice(0, charIdx);
+          if (charIdx <= 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+          }
+        }
+      }, 75);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const restartCanvas = initCyberCanvas();
+      startTypewriter();
+
+      // Scroll Reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // FX Toggle
+      document.getElementById('fxToggle').addEventListener('click', () => {
+        state.fxEnabled = !state.fxEnabled;
+        document.getElementById('fxLabel').textContent = state.fxEnabled ? 'FX: ON' : 'FX: OFF';
+        if (state.fxEnabled) {
+          restartCanvas();
+        } else {
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+          const canvas = document.getElementById('cyberCanvas');
+          canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        }
+      });
+
+      // Theme Toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('themeIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        lucide.createIcons();
+      });
+
+      // Mobile Nav
+      const mobileNav = document.getElementById('mobileNav');
+      document.getElementById('mobileNavBtn').addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+      document.querySelectorAll('.mob-link').forEach((l) => l.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+      // Run Code Button -> executes into terminal
+      document.getElementById('runCodeBtn').addEventListener('click', () => {
+        runTerminalCommand('projects');
+        showToast('Executed niyam.config.js in terminal');
+      });
+
+      // Live Photo Uploader
+      const photoInput = document.getElementById('photoInput');
+      const avatarImg = document.getElementById('avatarImg');
+      const avatarMonogram = document.getElementById('avatarMonogram');
+      const resetPhotoBtn = document.getElementById('resetPhotoBtn');
+
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          avatarImg.src = ev.target.result;
+          avatarImg.classList.remove('hidden');
+          avatarMonogram.classList.add('hidden');
+          resetPhotoBtn.classList.remove('hidden');
+          showToast('Portrait loaded live!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetPhotoBtn.addEventListener('click', () => {
+        avatarImg.src = '';
+        avatarImg.classList.add('hidden');
+        avatarMonogram.classList.remove('hidden');
+        resetPhotoBtn.classList.add('hidden');
+        photoInput.value = '';
+        showToast('Portrait reset to monogram');
+      });
+
+      // Terminal Controls
+      document.querySelectorAll('.term-chip').forEach((btn) => {
+        btn.addEventListener('click', () => runTerminalCommand(btn.dataset.cmd));
+      });
+      document.getElementById('terminalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('terminalInput');
+        runTerminalCommand(input.value);
+        input.value = '';
+      });
+
+      // Project Filters
+      document.querySelectorAll('.proj-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.projFilter = btn.dataset.proj;
+          document.querySelectorAll('.proj-filter-btn').forEach((b) => {
+            b.className = b.dataset.proj === state.projFilter
+              ? 'proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-neonGreen text-obsidian transition-colors'
+              : 'proj-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors';
+          });
+          renderProjects();
+        });
+      });
+
+      // Experience Filters
+      document.querySelectorAll('.exp-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.expFilter = btn.dataset.exp;
+          document.querySelectorAll('.exp-filter-btn').forEach((b) => {
+            b.className = b.dataset.exp === state.expFilter
+              ? 'exp-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-neonGreen text-obsidian transition-colors'
+              : 'exp-filter-btn px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors';
+          });
+          renderExperience();
+        });
+      });
+
+      // Skill Tabs
+      document.querySelectorAll('.skill-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.skillTab = btn.dataset.skill;
+          document.querySelectorAll('.skill-tab-btn').forEach((b) => {
+            b.className = b.dataset.skill === state.skillTab
+              ? 'skill-tab-btn px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-neonGreen text-obsidian transition-colors'
+              : 'skill-tab-btn px-3 py-1.5 rounded-lg font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-neonGreen transition-colors';
+          });
+          renderSkills();
+        });
+      });
+
+      // Copy Buttons
+      document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText('+91 94871 65573', 'Phone number'));
+      document.getElementById('copyEmailBtn').addEventListener('click', () => copyText('niyamathullahm7@gmail.com', 'Email address'));
+
+      // Contact Form
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const topic = document.getElementById('senderTopic').value;
+        const msg = document.getElementById('senderMsg').value.trim();
+        const err = document.getElementById('contactError');
+        if (!name || !msg) {
+          err.textContent = 'Please enter your name and a brief message.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        const fullText = `Hi NIYAMATHULLAH M,\n\nI'm ${name} reaching out regarding ${topic}:\n${msg}`;
+        document.getElementById('waDirectBtn').href = `https://wa.me/919487165573?text=${encodeURIComponent(fullText)}`;
+        document.getElementById('mailDirectBtn').href = `mailto:niyamathullahm7@gmail.com?subject=${encodeURIComponent(`[Portfolio] ${topic} — ${name}`)}&body=${encodeURIComponent(fullText)}`;
+        document.getElementById('contactReady').classList.remove('hidden');
+        showToast('Direct message links ready');
+      });
+
+      renderProjects();
+      renderPipeline();
+      renderExperience();
+      renderSkills();
+    });
+  </script>
+</body>
+</html>
